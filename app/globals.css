@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void: #050816;
+  --moon: #ece7da;
+  --dust: #8e97ad;
+  --earth: #6fb4ff;
+  --ember: #ff7a59;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--void);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--void);
+  color: var(--moon);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+.t-dust { color: var(--dust); }
+.edge-earth { border-left-color: var(--earth); }
+.bg-panel { background: rgba(5, 8, 22, 0.55); }
+.shade-bottom { background: linear-gradient(to top, rgba(5, 8, 22, 0.78), transparent); }
+
+/* Small round marker used for the hazard flag and distance track. */
+.dot { display: block; width: 7px; height: 7px; border-radius: 9999px; }
+.dot-ember { background: var(--ember); box-shadow: 0 0 8px var(--ember); }
+.dot-moon { background: var(--moon); }
+
+/* The one page-load moment: the scene fades up out of the dark. */
+@keyframes scene-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.scene-in { animation: scene-in 2.2s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-in { animation: none; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--earth);
+  outline-offset: 2px;
 }
