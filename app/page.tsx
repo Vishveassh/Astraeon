@@ -2,9 +2,6 @@ import Astreon from "../components/Astreon";
 import { fetchAsteroids } from "../lib/nasa";
 import { buildAsteroids, type Asteroid } from "../lib/mockData";
 
-// Re-fetch from NASA at most once an hour.
-export const revalidate = 3600;
-
 export default async function Home() {
   let asteroids: Asteroid[];
   let isLive = true;

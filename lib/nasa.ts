@@ -2,6 +2,7 @@
 // them into the same Asteroid shape the sample data uses.
 // This runs on the server only, so the API key never reaches the browser.
 
+import { cacheLife } from "next/cache";
 import type { Asteroid } from "./mockData";
 
 // Easy knobs to change later.
@@ -31,7 +32,12 @@ type NeoFeed = { near_earth_objects: Record<string, NeoObject[]> };
 const DAY_MS = 86_400_000;
 const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 
-export async function fetchAsteroids(now: number = Date.now()): Promise<Asteroid[]> {
+export async function fetchAsteroids(): Promise<Asteroid[]> {
+  // Cache the result for about an hour so we stay well inside NASA's rate limits.
+  "use cache";
+  cacheLife("hours");
+
+  const now = Date.now();
   const apiKey = process.env.NASA_API_KEY || "DEMO_KEY";
 
   // Start yesterday so one recently passed flyby shows up too.
@@ -40,8 +46,7 @@ export async function fetchAsteroids(now: number = Date.now()): Promise<Asteroid
   url.searchParams.set("end_date", isoDay(now + (WINDOW_DAYS - 1) * DAY_MS));
   url.searchParams.set("api_key", apiKey);
 
-  // Cache for an hour so we stay well inside NASA's rate limits.
-  const res = await fetch(url, { next: { revalidate: 3600 } });
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`NASA responded with ${res.status}`);
   const feed = (await res.json()) as NeoFeed;
 
