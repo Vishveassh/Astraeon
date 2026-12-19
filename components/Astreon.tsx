@@ -1,15 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import OrbitScene from "./OrbitScene";
 import NextFlyby from "./NextFlyby";
 import FlybyList from "./FlybyList";
-import { buildAsteroids } from "../lib/mockData";
+import type { Asteroid } from "../lib/mockData";
 import { useNow } from "../lib/useNow";
 
-export default function Astreon() {
+export default function Astreon({ asteroids, isLive }: { asteroids: Asteroid[]; isLive: boolean }) {
   const now = useNow(); // 0 until the page has hydrated
-  const asteroids = useMemo(() => buildAsteroids(), []);
   const [pickedId, setPickedId] = useState<string | null>(null);
 
   const ready = now > 0;
@@ -45,7 +44,7 @@ export default function Astreon() {
 
         <aside className="bg-panel pointer-events-auto p-6 backdrop-blur-md sm:p-8 lg:h-screen lg:w-[24rem] lg:shrink-0 lg:overflow-y-auto">
           {ready && (
-            <FlybyList asteroids={asteroids} now={now} selectedId={selectedId} onSelect={setPickedId} />
+            <FlybyList asteroids={asteroids} now={now} selectedId={selectedId} onSelect={setPickedId} isLive={isLive} />
           )}
         </aside>
       </div>

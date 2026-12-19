@@ -6,9 +6,10 @@ type Props = {
   now: number;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  isLive: boolean;
 };
 
-export default function FlybyList({ asteroids, now, selectedId, onSelect }: Props) {
+export default function FlybyList({ asteroids, now, selectedId, onSelect, isLive }: Props) {
   const moonNotch = trackPosition(1);
 
   return (
@@ -72,8 +73,10 @@ export default function FlybyList({ asteroids, now, selectedId, onSelect }: Prop
       <p className="t-dust mt-6 flex items-start gap-3 text-xs leading-relaxed">
         <span className="dot dot-ember mt-1 shrink-0" aria-hidden="true" />
         <span>
-          Marks asteroids NASA classes as potentially hazardous. The small tick on each line is one Moon distance. These
-          are sample flybys until the NASA feed is connected.
+          Marks asteroids NASA classes as potentially hazardous. The small tick on each line is one Moon distance.{" "}
+          {isLive
+            ? "Live data from NASA, refreshed hourly."
+            : "Showing sample flybys because NASA could not be reached."}
         </span>
       </p>
     </div>
